@@ -73,6 +73,8 @@ Estructura base para un reel de 30 a 60 segundos:
 
 ## 5. Edición en Edits
 
+> **Con Claude:** si trabajas en Edits para Mac con Claude Code, sigue [Edición con Claude + Edits para Mac](edicion-con-claude.md). Lo de abajo es el orden de edición manual, que es el mismo que sigue Claude.
+
 Orden de trabajo recomendado:
 
 1. **Montaje:** ordena las tomas según el guion y recorta silencios y muletillas. El ritmo es rápido, pero la idea tiene que entenderse.
