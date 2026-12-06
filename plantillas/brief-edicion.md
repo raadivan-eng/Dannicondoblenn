@@ -54,6 +54,7 @@ Nombres de marcas, personas y términos que deben escribirse exactamente así:
 
 - [ ] Versión Instagram (9:16)
 - [ ] Versión TikTok (9:16; indica la duración máxima si es distinta)
+- [ ] Versión YouTube Shorts (9:16)
 
 ## Notas para Claude
 

@@ -3,7 +3,7 @@
 Cómo Daniela le pasa el material grabado a Claude Code para que lo edite en **Edits para Mac**: cortes, transiciones, subtítulos y textos en pantalla, a partir del guion con doble lectura.
 
 > **Requisitos:** una Mac con Edits para Mac y Claude Code instalados, este repo clonado y el servidor de automatización de Edits conectado (ver [Conexión](#0-conexión-una-sola-vez)).
-> **Límite importante:** Claude edita y exporta, pero **no publica**. La publicación en Instagram y TikTok la hace Daniela.
+> **Límite importante:** Claude edita y exporta, pero **no publica**. La publicación en Instagram, TikTok y YouTube Shorts la hace Daniela.
 
 ---
 
@@ -24,7 +24,8 @@ Noticia / tendencia
        Fase 6: Audio
        Fase 7: Exportar (Instagram y TikTok)
   → Revisión de Daniela
-  → Publicación manual en Instagram y TikTok
+  → /caption: captions para Instagram, TikTok y YouTube Shorts
+  → Publicación manual en Instagram, TikTok y YouTube Shorts
 ```
 
 La clave: **Claude no adivina el corte, lo deduce del guion.** Por eso el guion se convierte primero en un *brief de edición*, que le dice a Claude qué toma va en cada bloque, qué frase hay que resaltar y dónde entra cada recurso visual.
@@ -82,7 +83,7 @@ El comando ([`.claude/commands/editar-reel.md`](../.claude/commands/editar-reel.
 | 4. Subtítulos | Genera subtítulos automáticos y corrige nombres de marcas, tildes y términos de marketing según el brief | Leer todos los subtítulos completos |
 | 5. Textos y B-roll | Pone el hook como texto en los primeros 3 s, destaca la frase de la segunda lectura y la lección, y superpone el B-roll donde lo indica el brief | ¿Se ve lo que se está explicando? |
 | 6. Audio | Si hay música, la deja por debajo de la voz, agrega efectos de sonido solo donde el brief los pide y nivela el volumen | ¿La voz se oye siempre clara? |
-| 7. Exportar | Exporta la versión final y, si el brief lo pide, una versión para TikTok | Revisar el archivo final completo |
+| 7. Exportar | Exporta las versiones que marca el brief: Instagram, TikTok y YouTube Shorts | Revisar el archivo final completo |
 
 ## 4. Revisión final (Daniela)
 
@@ -93,10 +94,21 @@ El comando ([`.claude/commands/editar-reel.md`](../.claude/commands/editar-reel.
 - [ ] Los textos no tapan la cara ni chocan con la interfaz de Instagram o TikTok (botones a la derecha, caption abajo).
 - [ ] Cierra con un *"nunca lo había visto así"*, no con un resumen de noticias.
 
-## 5. Publicación (manual)
+## 5. Captions
 
-- **Instagram:** publica desde Edits o desde Instagram con portada, caption (gancho + segunda lectura resumida + pregunta) e historia de apoyo.
-- **TikTok:** sube el archivo exportado desde la app de TikTok. Usa audio original o agrega ahí un sonido de TikTok si lo quieres; los textos nativos de TikTok también se agregan ahí.
+Genera los captions de los tres canales con:
+
+```
+/caption ~/Danni/reels/2026-12-06-nombre-del-caso
+```
+
+Claude crea `captions.md` en la carpeta del reel. Las pautas por canal están en [`captions.md`](captions.md).
+
+## 6. Publicación (manual)
+
+- **Instagram:** publica desde Edits o desde Instagram con portada, el caption de Instagram e historia de apoyo.
+- **TikTok:** sube el archivo exportado desde la app de TikTok con el caption de TikTok. Usa audio original o agrega ahí un sonido de TikTok si lo quieres.
+- **YouTube Shorts:** sube el archivo desde la app de YouTube con el título y la descripción de `captions.md`.
 - Anota la pieza en la tabla de aprendizaje de [`flujo-produccion-edits.md`](flujo-produccion-edits.md#8-aprendizaje).
 
 ---

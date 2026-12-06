@@ -57,6 +57,7 @@ La metodología propia de análisis de Danni, para contenido, consultoría, conf
 
 - [Flujo de producción con Edits](docs/flujo-produccion-edits.md): de la idea al reel publicado, pasando por el Método Doble NN.
 - [Edición con Claude + Edits para Mac](docs/edicion-con-claude.md): Claude Code edita el reel en Edits a partir del brief de edición (`/editar-reel`).
+- [Captions para Instagram, TikTok y YouTube Shorts](docs/captions.md): un caption distinto por canal, generado desde el brief (`/caption`).
 
 ## Manifiesto
 

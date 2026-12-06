@@ -25,7 +25,7 @@ Trabaja **una fase a la vez**. Al terminar cada fase, detente, resume qué hicis
 4. **Subtítulos:** genera los automáticos y corrígelos con la lista de ortografía obligatoria del brief (marcas, tildes, términos de marketing).
 5. **Textos y B-roll:** hook en texto en los primeros 3 s; frase de la segunda lectura y frase de la lección destacadas; B-roll en los momentos indicados. No tapes la cara ni la zona de botones y caption de Instagram y TikTok.
 6. **Audio:** voz siempre protagonista; música por debajo si la hay; efectos de sonido solo donde el brief lo pide.
-7. **Exportar:** exporta las versiones marcadas en el brief e indica dónde quedó cada archivo.
+7. **Exportar:** exporta las versiones marcadas en el brief (Instagram, TikTok, YouTube Shorts) e indica dónde quedó cada archivo. Recuerda a Daniela que puede generar los captions con `/caption <carpeta-del-reel>`.
 
 ## Reglas
 

@@ -98,7 +98,7 @@ Orden de trabajo recomendado:
 ## 7. Publicación
 
 - Publica desde Edits directamente a Instagram, o exporta y publica desde la app de Instagram.
-- **Caption:** primera línea con el gancho y luego la segunda lectura resumida. Cierra con una pregunta que invite a comentar.
+- **Captions:** uno distinto por canal (Instagram, TikTok, YouTube Shorts). Ver [Captions](captions.md) o generarlos con `/caption`.
 - Comparte el reel en stories con una pregunta o encuesta relacionada.
 
 ## 8. Aprendizaje
