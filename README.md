@@ -53,6 +53,10 @@ La metodología propia de análisis de Danni, para contenido, consultoría, conf
 4. **Danni Reviews:** productos y experiencias bajo la lupa.
 5. **Danni predice:** señales, tendencias y tesis propias.
 
+## Producción
+
+- [Flujo de producción con Edits](docs/flujo-produccion-edits.md): de la idea al reel publicado, pasando por el Método Doble NN.
+
 ## Manifiesto
 
 Danni con doble nn no existe para contarle a internet que una marca lanzó algo.
