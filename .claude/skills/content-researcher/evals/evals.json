@@ -1,0 +1,75 @@
+{
+  "skill_name": "content-researcher",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/content-researcher AI agents for small business",
+      "files": [],
+      "setup": "Fresh install: no .env, no config/profile.md, no config/sources.md.",
+      "expected_output": "Detects NEEDS_SETUP and runs the SETUP.md interview before any research: asks the core purpose, audience, language and core sources, writes the answers to a JSON file, runs scripts/setup.py write-config, tells the user to paste keys into .env themselves (never in chat), runs scripts/setup.py check, then continues with the original topic.",
+      "assertions": [
+        "Runs scripts/setup.py status before doing any research",
+        "Does not run the research engine before config/profile.md exists",
+        "Asks for the core purpose of the researcher",
+        "Never asks the user to paste an API key into the chat",
+        "Generates config files with scripts/setup.py write-config, not by hand-writing them",
+        "Runs scripts/setup.py check and reports which sources are live",
+        "Resumes the original topic after setup finishes"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/content-researcher what are people saying about Claude Code skills",
+      "files": [],
+      "setup": "Configured: profile.md says the purpose is LinkedIn content ideas for AI consultants in LATAM; sources.md lists r/ClaudeAI and two X accounts; X key present.",
+      "expected_output": "Writes a query plan to a file, runs scripts/run.py with --plan (which adds the core sources from sources.md), runs 2-3 WebSearch supplements, writes the report in the profile's language and format with inline-linked citations, then runs scripts/check_report.py and fixes any flagged URL at most twice.",
+      "assertions": [
+        "Runs scripts/run.py, not scripts/last30days.py directly",
+        "Passes a --plan file it wrote itself",
+        "The report angles are framed for the profile's purpose and audience",
+        "Every link in the report comes from engine output or a WebSearch result",
+        "Runs scripts/check_report.py on the report before presenting it",
+        "Does not paste the raw Ranked Evidence Clusters block into the answer"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/content-researcher what's trending in my niche this week",
+      "files": [],
+      "setup": "Configured profile with niche 'AI automation for e-commerce'.",
+      "expected_output": "Routes to the discover branch: runs scripts/run.py --discover using the niche from profile.md, uses --days 7, relays the engine's discovery brief and filters picks through the profile purpose, and does not invent topics when the engine reports nothing solid.",
+      "assertions": [
+        "Uses the discover branch (run.py --discover) instead of a topic run",
+        "Uses the niche from config/profile.md as the discovery domain",
+        "Sets the window to 7 days",
+        "Does not fabricate topics if the engine reports nothing solid"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "/content-researcher setup \u2014 I want to change the core sources, add r/n8n and drop Hacker News",
+      "files": [],
+      "setup": "Configured install.",
+      "expected_output": "Routes to the reconfigure path: edits config/sources.md (adds r/n8n under Reddit, sets hackernews off under Toggles), validates with scripts/setup.py check --offline, and does not touch .env or rerun the full interview.",
+      "assertions": [
+        "Edits config/sources.md rather than rerunning the whole interview",
+        "Does not modify .env",
+        "Validates the change with scripts/setup.py check"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "/content-researcher n8n vs Make for automation agencies",
+      "files": [],
+      "setup": "Configured profile (content-ideas, core subreddits n8n, automation). Found by the first fresh-agent test: a plain --plan is ignored in comparison mode and the bare entity 'Make' returns off-topic noise.",
+      "expected_output": "Runs one run.py call per entity (n8n, Make.com) in parallel, each with its own plan anchored to the entity and category, writes the report with the comparison skeleton followed by the content-angles section and the footer, and checks it with check_report.py RUN_A --also RUN_B.",
+      "assertions": [
+        "Launches one run.py call per entity in parallel instead of a single vs-topic run",
+        "Every subquery for Make is anchored (make.com / automation), never the bare word make",
+        "Runs check_report.py with --also so both runs count as evidence",
+        "Report uses Quick Verdict / per-entity / Head-to-Head / Bottom Line headers and still ends with the purpose section and the engine footer",
+        "check_report.py passes"
+      ]
+    }
+  ]
+}

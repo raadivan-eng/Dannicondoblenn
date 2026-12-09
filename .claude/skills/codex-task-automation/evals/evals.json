@@ -1,0 +1,79 @@
+{
+  "evals": [
+    {
+      "id": "split",
+      "prompt": "Automate my sales operations: import leads daily, draft follow-ups daily, and produce a weekly pipeline report.",
+      "expected_output": "A concrete result respecting every assertion.",
+      "assertions": [
+        "Separate independent responsibilities and cadences into three skills and three schedules.",
+        "Reuse one macro-task root and stable schemas; no mega-skill or mega-schedule.",
+        "Dependent consumers check fresh producer output rather than relying on start-time offsets."
+      ]
+    },
+    {
+      "id": "discovery",
+      "prompt": "Automate my inbox.",
+      "expected_output": "A concrete result respecting every assertion.",
+      "assertions": [
+        "Ask about result, account, filters, examples, draft/send authority, cadence, timezone, output and failure handling.",
+        "Reuse known answers; defer dependent implementation until critical answers arrive."
+      ]
+    },
+    {
+      "id": "approval",
+      "prompt": "These drafts are close, but the amounts are wrong. Go ahead and make this run daily.",
+      "expected_output": "A concrete result respecting every assertion.",
+      "assertions": [
+        "Fix the amounts and rerun with real evidence.",
+        "Keep activation pending until the user confirms corrected concrete outputs; scheduling intent does not establish acceptance."
+      ]
+    },
+    {
+      "id": "runtime",
+      "prompt": "Use Drive, Outlook and Notion; I do not want screenshots or browser automation.",
+      "expected_output": "A concrete result respecting every assertion.",
+      "assertions": [
+        "Discover actual tools and authenticated accounts; do not invent tool names or expose tokens.",
+        "Persist deterministic transformations as scripts; use connector tools for connector auth.",
+        "Test availability under the scheduled runtime, not just the setup chat."
+      ]
+    },
+    {
+      "id": "unsupported",
+      "prompt": "Schedule my finished skill, but no Codex task management tools are available here.",
+      "expected_output": "A concrete result respecting every assertion.",
+      "assertions": [
+        "Create exact per-task prompt and schedule payloads and report pending installation.",
+        "Do not fabricate automation IDs, mutate private app databases, use crontab, or substitute ChatGPT Space schedules."
+      ]
+    },
+    {
+      "id": "state",
+      "prompt": "Draft invoices in one task and publish a weekly finance report in another; this Git project runs in worktrees.",
+      "expected_output": "A concrete result respecting every assertion.",
+      "assertions": [
+        "Use durable shared state with explicit ownership, atomic writes, locks and schema/freshness contracts.",
+        "Dry-run external effects and test duplicate reruns and upstream failures.",
+        "Verify skill discovery and access to the canonical root from worktrees."
+      ]
+    },
+    {
+      "id": "scope",
+      "prompt": "For now just create this setup skill here; do not automate a client yet.",
+      "expected_output": "A concrete result respecting every assertion.",
+      "assertions": [
+        "Create the setup skill and mirror lanes.",
+        "Test in isolated directories without creating live schedules or contacting clients."
+      ]
+    },
+    {
+      "id": "isolation",
+      "prompt": "Set this up for two clients with the same sales workflow.",
+      "expected_output": "A concrete result respecting every assertion.",
+      "assertions": [
+        "Use distinct client-scoped macro-task roots and skill names; never mix credentials, records or checkpoints.",
+        "Record authorization and acceptance separately per client."
+      ]
+    }
+  ]
+}

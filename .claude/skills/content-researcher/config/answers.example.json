@@ -1,0 +1,24 @@
+{
+  "purpose": "Find what AI consultants and operators in LATAM are debating about AI agents this month, so I can post 3 LinkedIn pieces a week with a contrarian, practical angle.",
+  "purpose_type": "content-ideas",
+  "niche": "AI agents for business",
+  "audience": "Founders and ops leads at 10-200 person companies in LATAM and the US who are not technical",
+  "language": "Spanish",
+  "angles": ["real ROI numbers", "failures and post-mortems", "tools people switched away from"],
+  "ignore": ["crypto", "AGI timelines", "giveaway threads"],
+  "deliverable_notes": "End with 5 post hooks, each tied to one cited source.",
+  "days": 30,
+  "depth": "default",
+  "output_dir": "~/Documents/ContentResearch",
+  "sources": {
+    "reddit": ["ClaudeAI", "AI_Agents", "n8n", "Entrepreneur"],
+    "x": ["AnthropicAI", "OpenAI", "levelsio"],
+    "youtube": ["https://www.youtube.com/@AIJasonZ"],
+    "instagram": ["openai"],
+    "tiktok_creators": [],
+    "tiktok_hashtags": ["aiagents"],
+    "github_repos": ["anthropics/claude-code"],
+    "websites": ["simonwillison.net", "news.ycombinator.com"]
+  },
+  "toggles": {"hackernews": true, "polymarket": false}
+}

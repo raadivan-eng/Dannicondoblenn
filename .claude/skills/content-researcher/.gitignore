@@ -1,0 +1,10 @@
+.env
+config/profile.md
+config/sources.md
+runs/
+__pycache__/
+*.pyc
+dist/
+last-run.json
+last-report.json
+*.cache.json

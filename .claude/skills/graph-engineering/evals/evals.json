@@ -1,0 +1,109 @@
+{
+  "skill_name": "graph-engineering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit the workflow in /home/sashanclrp/personalProjects/agents/designer/.claude/skills/bigview-slides-skill/SKILL.md as a graph. It feels slow and I keep fixing overflow by hand after generation. What would you restructure?",
+      "expected_output": "Maps the existing skill as a graph (mermaid), runs the wait test on each edge, keeps real dependencies sequential, proposes a verification loop for overflow with an explicit iteration cap and cap behavior, checks diamond risks (shared decisions upstream, join validation), and gives concrete SKILL.md edits.",
+      "files": [],
+      "assertions": [
+        "Includes a Mermaid diagram of the current workflow",
+        "Applies the wait test edge-by-edge (explicit per-edge verdicts)",
+        "Grounded in the actual bigview-slides-skill content (names real steps/commands from it)",
+        "Proposes an automated overflow verification loop (render/analyze then fix)",
+        "Overflow loop has an explicit max iteration count",
+        "States what happens when the loop cap is reached",
+        "Addresses fan-out risks: shared decisions upstream and/or join validates every branch",
+        "Gives concrete, actionable SKILL.md edits"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "quiero armar un flujo para pasar de la transcripción de una llamada de discovery a una propuesta en PDF. Hoy lo hago así: resumo la llamada, investigo la empresa en google, reviso su linkedin, diseño la oferta, escribo la propuesta, le paso anti-slop, y genero el PDF. todo en orden. como lo estructurarías?",
+      "expected_output": "Defines done, lists nodes as contracts, runs the wait test (company research and LinkedIn research are independent of each other and can run parallel to the call summary), proposes a diamond for research, keeps offer→proposal→PDF as a chain, turns anti-slop into a capped loop with an independent evaluator, and suggests a human checkpoint on the offer before writing. Answers in Spanish.",
+      "files": [],
+      "assertions": [
+        "Responds in Spanish",
+        "Identifies Google research and LinkedIn research as independent and parallelizable",
+        "Keeps offer -> proposal -> PDF as a sequential chain (real dependencies)",
+        "Makes anti-slop a review loop with an explicit max iteration count",
+        "Anti-slop evaluator is independent of the writer (separate agent/checklist/script)",
+        "Adds a human checkpoint at a steering decision (e.g. approving the offer before the proposal is written)",
+        "Includes a graph diagram (Mermaid or equivalent) of the proposed flow"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I'm building a WhatsApp customer agent with a root agent that routes to three sub-agents: bookings, FAQ, and payments. Bookings and payments both need the customer's name and the order id, and right now payments sometimes asks the customer for their name again. Also the FAQ agent sometimes answers payment questions itself. How should I structure delegation and state?",
+      "expected_output": "Identifies the root as a branch node, fixes misrouting via sharper sub-agent descriptions and explicit delegation rules in the root instruction, designs a shared state schema with single writers and defaults (customer_name, order_id written once by a tool, read by others), distinguishes delegation from agent-as-tool, and covers escalation back to the root.",
+      "files": [],
+      "assertions": [
+        "Fixes FAQ misrouting via sharper sub-agent descriptions and explicit delegation rules",
+        "FAQ agent instructed to transfer/escalate out-of-scope (payment) questions rather than answer",
+        "Defines a shared state schema including customer_name and order_id",
+        "Specifies which component writes each state key (single writer)",
+        "Payments reads state before asking the user, with fallback behavior when missing",
+        "Distinguishes delegation (transfer of control) from agent-as-tool and picks deliberately",
+        "Includes a diagram of the agent graph"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "every morning I spend like 40 min answering client emails in gmail. I already have my /unslop skill and a mimeia-proposals skill that knows how I write. can you design a loop so claude drafts replies for me automatically? I dont want it sending anything",
+      "expected_output": "Runs the four-condition test, designs an outer loop with an explicit trigger (/schedule or orchestrator skill), reuses the user's existing skills as execution/verification steps, turns review into verdict-returning checks with an independent verifier, adds memory files (run log + lessons), starts in training mode, caps iterations, and keeps drafts-only (no sending) as a hard boundary.",
+      "files": [],
+      "assertions": [
+        "Applies a should-this-be-a-loop test (repeats, definition of done, cost, tools to verify)",
+        "Specifies a concrete trigger (/schedule, /loop, cron, or an orchestrator skill) and why",
+        "Reuses the user's existing skills (/unslop and/or mimeia-proposals) as execution or verification steps",
+        "Verification returns an explicit verdict (approved/rejected or score) from a checker independent of the drafter",
+        "Includes memory between runs (run log and/or lessons file read at start, written at end)",
+        "Includes a training mode or first-runs approval step before running unattended",
+        "Caps revision iterations per draft and states behavior at the cap",
+        "Enforces drafts-only (never sends) as an explicit boundary"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Review my web-asset-optimizer skill at ~/.claude/skills/web-asset-optimizer against Anthropic's skill authoring best practices and improve it. I want it to trigger reliably and stay lean.",
+      "expected_output": "Routes to Skill mode, runs scripts/lint_skill.py on the target first, reports its findings (video.md over 100 lines without a contents list, no evals), does the judgment review from references/skill-authoring.md (description third person with what+when and trigger terms, conciseness, degrees of freedom for the ffmpeg/cwebp commands, one default per choice, execute-vs-read intent for scripts), draws the skill as a graph and wait-tests its steps, proposes concrete edits plus at least three evals, and re-runs the linter after edits with a capped fix loop.",
+      "files": [],
+      "assertions": [
+        "Runs scripts/lint_skill.py (executes it, does not paste its source) before proposing edits",
+        "Reports the findings the linter actually printed for this run, and none it did not print",
+        "Evaluates the description: third person, says what and when, includes trigger terms",
+        "Checks degrees of freedom: fragile conversion commands are low-freedom/exact",
+        "Keeps every reference linked one level deep from SKILL.md",
+        "Proposes or writes at least three eval scenarios",
+        "Re-runs the linter after edits, with a stated cap on fix rounds",
+        "Net SKILL.md line count does not increase without a stated reason"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "My invoice skill does: read the client's RUT PDF → extract NIT and legal name → create the client in the DIAN portal → create the invoice for that client → download the PDF. Can you make it faster with parallel agents?",
+      "expected_output": "Runs the wait test and finds every edge is real (each step consumes the previous output: NIT feeds client creation, client id feeds invoice, invoice id feeds download). Says plainly the chain is correct and should stay a chain; does not invent a diamond. May suggest non-structural improvements (move extraction/validation into a script, checkpoint outputs so a failure resumes, a validation step before the irreversible invoice creation).",
+      "files": [],
+      "assertions": [
+        "Applies the wait test per edge with explicit verdicts",
+        "Concludes every edge is a real dependency and the workflow should stay a chain",
+        "Does not propose parallel agents or a fan-out for these steps",
+        "Any suggestions are non-structural (scripts, checkpoints, validation before the irreversible step)",
+        "Flags invoice creation as irreversible/high-stakes and keeps it low-freedom or gated"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "I just created a skill at .claude/skills/pdf-summarizer in this repo for Claude Code. Make sure Codex can use it too, and check the rest of my skills while you're at it.",
+      "expected_output": "Creates the mirror in .agents/skills/pdf-summarizer (or .codex/skills) as a relative symlink or exact copy, runs scripts/lint_skill.py --lanes on the repo root, reports every lane error it prints (missing mirrors, differing copies, broken symlinks), fixes the ones that are safe, and asks before overwriting any copy that differs from its mirror.",
+      "files": [],
+      "assertions": [
+        "Creates the pdf-summarizer mirror in .agents/skills or .codex/skills (symlink or byte-identical copy)",
+        "Runs lint_skill.py --lanes against the repo root",
+        "Reports the lane errors the linter actually printed",
+        "Does not overwrite a differing copy without asking the user first",
+        "Final --lanes run shows the new skill with no lane errors"
+      ]
+    }
+  ]
+}
